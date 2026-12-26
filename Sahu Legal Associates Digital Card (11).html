@@ -1,0 +1,1088 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Adv. Suryamani Sahu | Sahu Legal Associates</title>
+
+  <!-- Home-Screen "App" (PWA) Meta Tags -->
+  <meta name="theme-color" content="#0A0A0A" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Sahu Legal" />
+  <link rel="apple-touch-icon" href="1001420661_2.png" />
+  <link id="pwa-manifest" rel="manifest" href="manifest.json" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- Google Fonts: Inter & Cinzel for classical legal headings -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <!-- QRCode.js CDN for client-side QR generation -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#0a0a0a',
+            charcoal: '#111111',
+            gold: '#d4af37',
+            'gold-deep': '#c9a227',
+            'gold-light': '#ebd17c',
+            ivory: '#f8f6f0',
+          },
+          fontFamily: {
+            serif: ['Cinzel', 'serif'],
+            sans: ['Inter', 'sans-serif'],
+          },
+        }
+      }
+    }
+  </script>
+
+  <style>
+    ::-webkit-scrollbar {
+      width: 4px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0a0a0a;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(212, 175, 55, 0.35);
+      border-radius: 9999px;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: #050506;
+      color: #f8f6f0;
+      font-family: 'Inter', sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Subtle gold highlight pulse when arriving at #payment-section */
+    @keyframes goldPulseHighlight {
+      0% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.55); border-color: rgba(212, 175, 55, 0.9); }
+      50% { box-shadow: 0 0 28px 4px rgba(212, 175, 55, 0.38); border-color: rgba(243, 229, 171, 0.95); }
+      100% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0); border-color: rgba(212, 175, 55, 0.2); }
+    }
+    .payment-highlight {
+      animation: goldPulseHighlight 1.6s ease-out;
+    }
+
+    /* Subtle gold shimmer animation for primary CTA */
+    @keyframes shimmer {
+      0% { transform: translateX(-100%) skewX(-15deg); }
+      100% { transform: translateX(200%) skewX(-15deg); }
+    }
+    .btn-shimmer {
+      position: relative;
+      overflow: hidden;
+    }
+    .btn-shimmer::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 50%;
+      height: 100%;
+      background: linear-gradient(
+        to right,
+        rgba(255, 255, 255, 0) 0%,
+        rgba(255, 255, 255, 0.35) 50%,
+        rgba(255, 255, 255, 0) 100%
+      );
+      animation: shimmer 3.8s infinite;
+    }
+
+    /* Glassmorphic dark card */
+    .glass-card {
+      background: rgba(17, 17, 17, 0.82);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(212, 175, 55, 0.2);
+    }
+
+    /* Tab fade-in transition */
+    .tab-content {
+      display: none;
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity 0.28s ease, transform 0.28s ease;
+    }
+    .tab-content.active {
+      display: block;
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Ambient gold radial glow inside the card frame */
+    .ambient-gold {
+      background: radial-gradient(circle at 50% 0%, rgba(212, 175, 55, 0.16) 0%, rgba(10, 10, 10, 0) 58%);
+    }
+
+    /* QR Code container styling */
+    #qrcode img, #qrcode canvas {
+      margin: 0 auto;
+      border-radius: 10px;
+    }
+  </style>
+</head>
+<body class="min-h-screen w-full flex items-center justify-center sm:p-4 md:p-6">
+
+  <!-- Mobile-App Shell: Full-bleed on mobile, centered phone frame on desktop -->
+  <div class="relative w-full max-w-md min-h-screen sm:min-h-[820px] sm:max-h-[92vh] bg-obsidian sm:rounded-[2.2rem] sm:border sm:border-gold/30 sm:shadow-[0_0_55px_rgba(212,175,55,0.14)] flex flex-col overflow-hidden">
+
+    <!-- Subtle top notch indicator for desktop -->
+    <div class="hidden sm:flex justify-center pt-2.5 pb-1 bg-obsidian z-20">
+      <div class="w-16 h-1 bg-gold/25 rounded-full"></div>
+    </div>
+
+    <!-- Scrollable Main App Area -->
+    <div id="appScrollArea" class="flex-1 overflow-y-auto pb-8 ambient-gold">
+
+      <!-- Top Header Banner with SLA Monogram Emblem -->
+      <header class="relative px-6 pt-6 pb-5 text-center border-b border-gold/15">
+        <!-- Jai Jagannath Greeting & Firm Title Hierarchy -->
+        <div class="mb-3">
+          <div class="inline-flex items-center justify-center gap-2 mb-1.5">
+            <!-- Stylized Inline SVG Icon of Lord Jagannath (Champagne Gold & Ivory on Obsidian) -->
+            <svg viewBox="0 0 48 48" class="w-6 h-6 shrink-0 drop-shadow-[0_0_6px_rgba(212,175,55,0.4)]" xmlns="http://www.w3.org/2000/svg" aria-label="Lord Jagannath Icon">
+              <!-- Outer Face Frame -->
+              <rect x="6" y="7" width="36" height="34" rx="14" fill="#0a0a0a" stroke="#d4af37" stroke-width="2"/>
+              <!-- U-shaped Tilak -->
+              <path d="M19 10 L19 16 Q24 21 29 16 L29 10" fill="none" stroke="#d4af37" stroke-width="2" stroke-linecap="round"/>
+              <circle cx="24" cy="14" r="1.4" fill="#f8f6f0"/>
+              <!-- Iconic Round Eyes -->
+              <circle cx="16.5" cy="24" r="6" fill="#f8f6f0" stroke="#d4af37" stroke-width="1.5"/>
+              <circle cx="16.5" cy="24" r="2.8" fill="#0a0a0a"/>
+              <circle cx="31.5" cy="24" r="6" fill="#f8f6f0" stroke="#d4af37" stroke-width="1.5"/>
+              <circle cx="31.5" cy="24" r="2.8" fill="#0a0a0a"/>
+              <!-- Subtle Smile -->
+              <path d="M16 34 Q24 39 32 34" fill="none" stroke="#d4af37" stroke-width="2.2" stroke-linecap="round"/>
+            </svg>
+            <span class="font-serif text-sm font-semibold tracking-[0.16em] text-gold">Jai Jagannath</span>
+          </div>
+          <p class="text-[10px] tracking-[0.3em] uppercase text-gold/85 font-semibold mb-1">
+            WELCOME TO
+          </p>
+          <p class="font-serif text-base sm:text-lg tracking-[0.2em] uppercase text-gold font-bold">
+            SAHU LEGAL ASSOCIATES
+          </p>
+        </div>
+
+        <!-- Refined Brand Emblem: Uploaded PNG with inline SVG SLA fallback -->
+        <div class="relative mx-auto w-28 h-28 mb-2.5 flex items-center justify-center rounded-full bg-charcoal/90 border border-gold/40 p-1.5 shadow-[0_0_18px_rgba(212,175,55,0.28)] overflow-hidden">
+          <img
+            src="1001420661_2.png"
+            alt="Sahu Legal Associates SLA Logo"
+            class="w-full h-full object-contain rounded-full"
+            onerror="this.style.display='none'; document.getElementById('slaFallbackHeaderSvg').classList.remove('hidden');"
+          />
+          <svg id="slaFallbackHeaderSvg" viewBox="0 0 180 180" class="hidden w-full h-full drop-shadow-[0_0_14px_rgba(212,175,55,0.3)]" xmlns="http://www.w3.org/2000/svg" aria-label="Sahu Legal Associates SLA Logo Fallback">
+            <defs>
+              <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#ebd17c"/>
+                <stop offset="50%" stop-color="#d4af37"/>
+                <stop offset="100%" stop-color="#9e7b1b"/>
+              </linearGradient>
+            </defs>
+            <circle cx="90" cy="90" r="85" fill="#111111" stroke="url(#goldGrad)" stroke-width="1.4" opacity="0.95"/>
+            <circle cx="90" cy="90" r="79" fill="none" stroke="#d4af37" stroke-width="0.6" stroke-dasharray="2 4" opacity="0.5"/>
+            <path d="M90 14 L98 28 L90 40 L82 28 Z" fill="url(#goldGrad)" stroke="#0a0a0a" stroke-width="1"/>
+            <rect x="86.5" y="42" width="7" height="104" rx="2" fill="url(#goldGrad)"/>
+            <path d="M58 152 Q90 140 122 152 L126 156 L54 156 Z" fill="url(#goldGrad)"/>
+            <path d="M32 58 Q60 44 90 50 Q120 44 148 58 Q120 50 90 58 Q60 50 32 58 Z" fill="url(#goldGrad)" stroke="#0a0a0a" stroke-width="0.8"/>
+            <circle cx="32" cy="58" r="4.5" fill="url(#goldGrad)"/>
+            <circle cx="148" cy="58" r="4.5" fill="url(#goldGrad)"/>
+            <line x1="32" y1="62" x2="18" y2="104" stroke="url(#goldGrad)" stroke-width="1.3"/>
+            <line x1="32" y1="62" x2="46" y2="104" stroke="url(#goldGrad)" stroke-width="1.3"/>
+            <path d="M14 104 Q32 122 50 104 Z" fill="url(#goldGrad)" stroke="#0a0a0a" stroke-width="0.8"/>
+            <line x1="148" y1="62" x2="134" y2="104" stroke="url(#goldGrad)" stroke-width="1.3"/>
+            <line x1="148" y1="62" x2="162" y2="104" stroke="url(#goldGrad)" stroke-width="1.3"/>
+            <path d="M130 104 Q148 122 166 104 Z" fill="url(#goldGrad)" stroke="#0a0a0a" stroke-width="0.8"/>
+            <text x="86" y="136" text-anchor="middle" fill="url(#goldGrad)" stroke="#0a0a0a" stroke-width="1.5" font-family="Cinzel, serif" font-weight="700" font-size="68">L</text>
+            <text x="72" y="114" text-anchor="middle" fill="#0a0a0a" stroke="url(#goldGrad)" stroke-width="2.2" font-family="Cinzel, serif" font-weight="700" font-size="62">S</text>
+            <text x="115" y="136" text-anchor="middle" fill="#0a0a0a" stroke="url(#goldGrad)" stroke-width="2" font-family="Cinzel, serif" font-weight="700" font-size="50">A</text>
+          </svg>
+        </div>
+
+        <!-- ESTD. 2000 Badge -->
+        <div class="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-gold/10 border border-gold/30 mb-3.5">
+          <span class="w-1.5 h-1.5 rounded-full bg-gold"></span>
+          <span class="text-[10px] tracking-[0.22em] text-gold font-semibold uppercase">ESTD. 2000</span>
+          <span class="w-1.5 h-1.5 rounded-full bg-gold"></span>
+        </div>
+
+        <!-- Subtle Gold Divider Line -->
+        <div class="w-24 h-px bg-gradient-to-r from-transparent via-gold/50 to-transparent mx-auto mb-3.5"></div>
+
+        <!-- Name & Credentials -->
+        <h1 class="font-serif text-2xl font-semibold tracking-wide text-ivory leading-tight">
+          Suryamani Sahu
+        </h1>
+        <p class="text-xs text-ivory/70 mt-1 font-light">
+          B.A. LL.B. (Hons.)
+        </p>
+        <p class="text-sm text-gold font-medium mt-0.5 tracking-wide">
+          Advocate &amp; Legal Consultant
+        </p>
+        <p class="font-serif text-[10px] tracking-[0.26em] uppercase text-gold-light/90 font-semibold mt-1">
+          HIGH COURT OF ORISSA
+        </p>
+
+        <!-- Quick Action Row -->
+        <div class="grid grid-cols-4 gap-3 mt-5 max-w-[300px] mx-auto">
+          <!-- Call Primary -->
+          <a href="tel:+919777033447" onclick="showToast('Calling +91 9777033447...')" class="group flex flex-col items-center gap-1.5">
+            <div class="w-12 h-12 rounded-full bg-charcoal border border-gold/45 flex items-center justify-center text-gold group-hover:bg-gold group-hover:text-obsidian group-active:scale-95 transition-all duration-200 shadow-lg">
+              <i data-lucide="phone" class="w-5 h-5"></i>
+            </div>
+            <span class="text-[11px] text-ivory/80 font-medium">Call</span>
+          </a>
+
+          <!-- WhatsApp -->
+          <a href="https://wa.me/919777033447?text=Hello%20Advocate%20Suryamani%20Sahu%2C%20I%20would%20like%20to%20schedule%20a%20legal%20consultation." target="_blank" rel="noopener noreferrer" onclick="showToast('Opening WhatsApp...')" class="group flex flex-col items-center gap-1.5">
+            <div class="w-12 h-12 rounded-full bg-charcoal border border-gold/45 flex items-center justify-center text-gold group-hover:bg-gold group-hover:text-obsidian group-active:scale-95 transition-all duration-200 shadow-lg">
+              <!-- Official WhatsApp Inline SVG Logo -->
+              <svg viewBox="0 0 24 24" class="w-5 h-5" fill="currentColor" aria-label="WhatsApp Logo">
+                <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91C2.13 13.66 2.59 15.36 3.45 16.86L2.05 22L7.3 20.62C8.75 21.41 10.38 21.83 12.04 21.83C17.5 21.83 21.95 17.38 21.95 11.92C21.95 9.27 20.92 6.78 19.05 4.91C17.18 3.03 14.69 2 12.04 2M12.05 3.67C14.25 3.67 16.31 4.53 17.87 6.09C19.42 7.65 20.28 9.72 20.28 11.92C20.28 16.46 16.58 20.15 12.04 20.15C10.56 20.15 9.11 19.76 7.85 19L7.55 18.83L4.43 19.65L5.26 16.61L5.06 16.29C4.24 14.98 3.8 13.47 3.8 11.91C3.81 7.37 7.5 3.67 12.05 3.67M8.53 7.33C8.37 7.33 8.1 7.39 7.87 7.64C7.65 7.89 7 8.5 7 9.71C7 10.93 7.89 12.1 8 12.27C8.14 12.44 9.76 14.94 12.25 16C12.84 16.27 13.3 16.42 13.66 16.53C14.25 16.72 14.79 16.69 15.22 16.63C15.7 16.56 16.68 16.03 16.89 15.45C17.1 14.87 17.1 14.38 17.04 14.27C16.97 14.17 16.81 14.11 16.56 14C16.31 13.86 15.09 13.26 14.87 13.18C14.64 13.1 14.5 13.06 14.31 13.3C14.15 13.55 13.67 14.11 13.53 14.27C13.38 14.44 13.24 14.46 13 14.34C12.74 14.21 11.94 13.95 11 13.11C10.26 12.45 9.77 11.64 9.62 11.39C9.5 11.15 9.61 11 9.73 10.89C9.84 10.78 10 10.6 10.1 10.45C10.23 10.31 10.27 10.2 10.35 10.04C10.43 9.87 10.39 9.73 10.33 9.61C10.27 9.5 9.77 8.26 9.56 7.77C9.36 7.29 9.16 7.35 9 7.34C8.86 7.34 8.7 7.33 8.53 7.33Z"/>
+              </svg>
+            </div>
+            <span class="text-[11px] text-ivory/80 font-medium">WhatsApp</span>
+          </a>
+
+          <!-- Email -->
+          <a href="mailto:advsuryamanisahu07@gmail.com" onclick="showToast('Opening email client...')" class="group flex flex-col items-center gap-1.5">
+            <div class="w-12 h-12 rounded-full bg-charcoal border border-gold/45 flex items-center justify-center text-gold group-hover:bg-gold group-hover:text-obsidian group-active:scale-95 transition-all duration-200 shadow-lg">
+              <i data-lucide="mail" class="w-5 h-5"></i>
+            </div>
+            <span class="text-[11px] text-ivory/80 font-medium">Email</span>
+          </a>
+
+          <!-- Maps -->
+          <a href="https://maps.app.goo.gl/6FZmA213Ww38UCtU9?g_st=ac" target="_blank" rel="noopener noreferrer" class="group flex flex-col items-center gap-1.5">
+            <div class="w-12 h-12 rounded-full bg-charcoal border border-gold/45 flex items-center justify-center text-gold group-hover:bg-gold group-hover:text-obsidian group-active:scale-95 transition-all duration-200 shadow-lg">
+              <i data-lucide="map-pin" class="w-5 h-5"></i>
+            </div>
+            <span class="text-[11px] text-ivory/80 font-medium">Maps</span>
+          </a>
+        </div>
+
+        <!-- Primary Save Contact (.vcf) Button -->
+        <button onclick="downloadVCard()" class="btn-shimmer mt-5 w-full py-3.5 px-5 rounded-xl bg-gradient-to-r from-gold-deep via-gold to-gold-light text-obsidian font-semibold text-sm tracking-wide flex items-center justify-center gap-2.5 shadow-[0_6px_22px_rgba(212,175,55,0.3)] active:scale-[0.98] transition-transform cursor-pointer">
+          <i data-lucide="user-plus" class="w-4 h-4"></i>
+          Save Contact (.vcf)
+        </button>
+
+        <!-- Prominent Service Badges (moved below Save Contact) -->
+        <div class="flex flex-wrap justify-center gap-1.5 mt-3">
+          <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-gold/10 border border-gold/30 text-[10px] font-medium text-gold-light">
+            <i data-lucide="globe" class="w-3 h-3 text-gold"></i>
+            All Odisha &amp; All India Legal Services
+          </span>
+          <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-gold/10 border border-gold/30 text-[10px] font-medium text-gold-light">
+            <i data-lucide="video" class="w-3 h-3 text-gold"></i>
+            Online Consultation Available
+          </span>
+        </div>
+      </header>
+
+      <!-- Sticky Top Segmented Navigation Bar: Profile | Pay Fee | About -->
+      <nav aria-label="Primary Navigation" class="sticky top-0 z-30 bg-charcoal/95 backdrop-blur-md border-b border-gold/25 px-4 py-2.5 shadow-[0_6px_18px_rgba(0,0,0,0.45)]">
+        <div class="grid grid-cols-3 gap-1.5 bg-obsidian/90 p-1 rounded-2xl border border-gold/20">
+          <button type="button" onclick="switchTab('profile')" id="nav-profile" class="nav-btn flex items-center justify-center gap-1.5 py-2 px-2 rounded-xl text-obsidian bg-gold font-semibold text-xs transition-all cursor-pointer shadow-sm">
+            <i data-lucide="user" class="w-3.5 h-3.5 shrink-0"></i>
+            <span>Profile</span>
+          </button>
+
+          <button type="button" onclick="switchTab('pay')" id="nav-pay" class="nav-btn flex items-center justify-center gap-1.5 py-2 px-2 rounded-xl text-ivory/70 hover:text-ivory font-medium text-xs transition-all cursor-pointer">
+            <i data-lucide="indian-rupee" class="w-3.5 h-3.5 shrink-0"></i>
+            <span>Pay Fee</span>
+          </button>
+
+          <button type="button" onclick="switchTab('about')" id="nav-about" class="nav-btn flex items-center justify-center gap-1.5 py-2 px-2 rounded-xl text-ivory/70 hover:text-ivory font-medium text-xs transition-all cursor-pointer">
+            <i data-lucide="briefcase" class="w-3.5 h-3.5 shrink-0"></i>
+            <span>About</span>
+          </button>
+        </div>
+      </nav>
+
+      <!-- Tab Content Area -->
+      <main class="px-5 pt-5">
+
+        <!-- ================= TAB 1: PROFILE ================= -->
+        <section id="tab-profile" class="tab-content active space-y-4">
+
+          <!-- Direct Phone Numbers Card -->
+          <div class="glass-card rounded-2xl p-4 space-y-3">
+            <h2 class="font-serif text-xs font-semibold text-gold tracking-[0.16em] uppercase flex items-center gap-2">
+              <i data-lucide="phone-call" class="w-4 h-4"></i> Direct Contact
+            </h2>
+
+            <!-- Primary Phone -->
+            <div class="flex items-center justify-between bg-obsidian/70 rounded-xl px-3.5 py-2.5 border border-gold/15">
+              <div>
+                <p class="text-[10px] text-gold/80 uppercase tracking-wider">Primary &bull; WhatsApp</p>
+                <a href="tel:+919777033447" class="text-sm font-medium text-ivory tracking-wide">+91 9777033447</a>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <button onclick="copyText('+91 9777033447', 'Primary number copied!')" class="p-2 rounded-lg bg-gold/10 text-gold hover:bg-gold/20 active:scale-95 transition-all" aria-label="Copy primary number">
+                  <i data-lucide="copy" class="w-4 h-4"></i>
+                </button>
+                <a href="tel:+919777033447" class="p-2 rounded-lg bg-gold text-obsidian hover:bg-gold-light active:scale-95 transition-all" aria-label="Call primary number">
+                  <i data-lucide="phone" class="w-4 h-4"></i>
+                </a>
+              </div>
+            </div>
+
+            <!-- Secondary Phone -->
+            <div class="flex items-center justify-between bg-obsidian/70 rounded-xl px-3.5 py-2.5 border border-gold/15">
+              <div>
+                <p class="text-[10px] text-ivory/50 uppercase tracking-wider">Secondary</p>
+                <a href="tel:+917848899585" class="text-sm font-medium text-ivory tracking-wide">+91 7848899585</a>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <button onclick="copyText('+91 7848899585', 'Secondary number copied!')" class="p-2 rounded-lg bg-gold/10 text-gold hover:bg-gold/20 active:scale-95 transition-all" aria-label="Copy secondary number">
+                  <i data-lucide="copy" class="w-4 h-4"></i>
+                </button>
+                <a href="tel:+917848899585" class="p-2 rounded-lg bg-gold/15 border border-gold/30 text-gold hover:bg-gold hover:text-obsidian active:scale-95 transition-all" aria-label="Call secondary number">
+                  <i data-lucide="phone" class="w-4 h-4"></i>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Email Addresses Card -->
+          <div class="glass-card rounded-2xl p-4 space-y-2.5">
+            <h2 class="font-serif text-xs font-semibold text-gold tracking-[0.16em] uppercase flex items-center gap-2">
+              <i data-lucide="mail" class="w-4 h-4"></i> Email Addresses
+            </h2>
+
+            <!-- Professional Email -->
+            <div class="flex items-center justify-between bg-obsidian/70 rounded-xl px-3.5 py-2.5 border border-gold/15">
+              <div class="truncate pr-2">
+                <p class="text-[10px] text-gold/80 uppercase tracking-wider">Professional</p>
+                <a href="mailto:advsuryamanisahu07@gmail.com" class="text-xs text-ivory truncate block">advsuryamanisahu07@gmail.com</a>
+              </div>
+              <button onclick="copyText('advsuryamanisahu07@gmail.com', 'Professional email copied!')" class="shrink-0 px-2.5 py-1.5 rounded-lg bg-gold/10 border border-gold/25 text-gold text-[11px] font-medium active:scale-95 transition-transform">
+                Copy
+              </button>
+            </div>
+
+            <!-- Personal Email -->
+            <div class="flex items-center justify-between bg-obsidian/70 rounded-xl px-3.5 py-2.5 border border-gold/15">
+              <div class="truncate pr-2">
+                <p class="text-[10px] text-ivory/50 uppercase tracking-wider">Personal</p>
+                <a href="mailto:suryamanisahu007@gmail.com" class="text-xs text-ivory truncate block">suryamanisahu007@gmail.com</a>
+              </div>
+              <button onclick="copyText('suryamanisahu007@gmail.com', 'Personal email copied!')" class="shrink-0 px-2.5 py-1.5 rounded-lg bg-gold/10 border border-gold/25 text-gold text-[11px] font-medium active:scale-95 transition-transform">
+                Copy
+              </button>
+            </div>
+          </div>
+
+          <!-- Pay Consultation Fee CTA Card (Switches to Pay Fee Tab) -->
+          <div class="glass-card rounded-2xl p-4 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <h2 class="font-serif text-xs font-semibold text-gold tracking-[0.16em] uppercase flex items-center gap-2">
+                <i data-lucide="wallet" class="w-4 h-4"></i> Consultation Fee
+              </h2>
+              <span class="text-[10px] px-2 py-0.5 rounded-full bg-gold/10 border border-gold/25 text-gold-light font-medium">UPI &bull; QR</span>
+            </div>
+            <p class="text-xs text-ivory/75 leading-relaxed">
+              Proceed to the dedicated <strong class="text-ivory">Pay Fee</strong> section to view the UPI QR code, copy the UPI ID, or request NEFT/RTGS bank details.
+            </p>
+            <button type="button" onclick="scrollToPaymentSection(event)" class="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-gold-deep via-gold to-gold-light text-obsidian font-semibold text-xs tracking-wide flex items-center justify-center gap-2 shadow-[0_6px_18px_rgba(212,175,55,0.25)] active:scale-[0.98] transition-transform cursor-pointer">
+              <i data-lucide="indian-rupee" class="w-4 h-4"></i>
+              Pay Consultation Fee
+            </button>
+          </div>
+
+          <!-- Social Media Links Grid -->
+          <div class="glass-card rounded-2xl p-4">
+            <h2 class="font-serif text-xs font-semibold text-gold tracking-[0.16em] uppercase mb-3">Connect Online</h2>
+
+            <div class="grid grid-cols-2 gap-2.5">
+              <!-- 1. LinkedIn -->
+              <a href="https://www.linkedin.com/in/suryamani-sahu007" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2.5 p-2.5 rounded-xl bg-obsidian/70 border border-gold/15 hover:border-gold/50 transition-colors">
+                <div class="w-8 h-8 rounded-lg bg-gold/15 text-gold flex items-center justify-center shrink-0">
+                  <svg viewBox="0 0 24 24" class="w-4 h-4" fill="currentColor" aria-label="LinkedIn logo">
+                    <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
+                  </svg>
+                </div>
+                <span class="text-xs font-medium text-ivory truncate">LinkedIn</span>
+              </a>
+
+              <!-- 2. Instagram -->
+              <a href="https://www.instagram.com/suryamani_official_" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2.5 p-2.5 rounded-xl bg-obsidian/70 border border-gold/15 hover:border-gold/50 transition-colors">
+                <div class="w-8 h-8 rounded-lg bg-gold/15 text-gold flex items-center justify-center shrink-0">
+                  <svg viewBox="0 0 24 24" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Instagram logo">
+                    <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                    <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                  </svg>
+                </div>
+                <span class="text-xs font-medium text-ivory truncate">Instagram</span>
+              </a>
+
+              <!-- 3. X (Twitter) -->
+              <a href="https://x.com/Suryamani_Sahu_" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2.5 p-2.5 rounded-xl bg-obsidian/70 border border-gold/15 hover:border-gold/50 transition-colors">
+                <div class="w-8 h-8 rounded-lg bg-gold/15 text-gold flex items-center justify-center shrink-0">
+                  <svg viewBox="0 0 24 24" class="w-3.5 h-3.5" fill="currentColor" aria-label="X logo">
+                    <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+                  </svg>
+                </div>
+                <span class="text-xs font-medium text-ivory truncate">X</span>
+              </a>
+
+              <!-- 4. Facebook -->
+              <a href="https://www.facebook.com/share/1NJoUDtM7V/" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2.5 p-2.5 rounded-xl bg-obsidian/70 border border-gold/15 hover:border-gold/50 transition-colors">
+                <div class="w-8 h-8 rounded-lg bg-gold/15 text-gold flex items-center justify-center shrink-0">
+                  <svg viewBox="0 0 24 24" class="w-4 h-4" fill="currentColor" aria-label="Facebook logo">
+                    <path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z"/>
+                  </svg>
+                </div>
+                <span class="text-xs font-medium text-ivory truncate">Facebook</span>
+              </a>
+
+              <!-- 5. YouTube -->
+              <a href="https://www.youtube.com/@suryamani_vlogs" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2.5 p-2.5 rounded-xl bg-obsidian/70 border border-gold/15 hover:border-gold/50 transition-colors">
+                <div class="w-8 h-8 rounded-lg bg-gold/15 text-gold flex items-center justify-center shrink-0">
+                  <svg viewBox="0 0 24 24" class="w-4 h-4" fill="currentColor" aria-label="YouTube logo">
+                    <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+                  </svg>
+                </div>
+                <span class="text-xs font-medium text-ivory truncate">YouTube</span>
+              </a>
+
+              <!-- 6. Threads -->
+              <a href="https://www.threads.com/@suryamani_official_" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2.5 p-2.5 rounded-xl bg-obsidian/70 border border-gold/15 hover:border-gold/50 transition-colors">
+                <div class="w-8 h-8 rounded-lg bg-gold/15 text-gold flex items-center justify-center shrink-0">
+                  <svg viewBox="0 0 24 24" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Threads logo">
+                    <circle cx="12" cy="12" r="4"></circle>
+                    <path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-3.92 7.94"></path>
+                  </svg>
+                </div>
+                <span class="text-xs font-medium text-ivory truncate">Threads</span>
+              </a>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= TAB 2: DEDICATED PAY FEE & QR ================= -->
+        <section id="tab-pay" class="tab-content space-y-4">
+          <!-- Online Consultation / UPI Payment Card -->
+          <div id="payment-section" class="glass-card rounded-2xl p-4 space-y-3 scroll-mt-20">
+            <h2 class="font-serif text-xs font-semibold text-gold tracking-[0.16em] uppercase flex items-center gap-2">
+              <i data-lucide="indian-rupee" class="w-4 h-4"></i> Consultation Fee / Payment Details
+            </h2>
+
+            <!-- Clean White GPay / UPI QR Card -->
+            <div class="bg-ivory rounded-2xl p-4 text-center shadow-[0_0_20px_rgba(212,175,55,0.16)] border border-gold/40">
+              <div class="relative inline-flex items-center justify-center mx-auto">
+                <div id="profileUpiQr" class="flex items-center justify-center min-h-[168px] min-w-[168px] mx-auto"></div>
+                <div class="pointer-events-none absolute w-9 h-9 rounded-full bg-white shadow-md border border-neutral-200 flex items-center justify-center">
+                  <span class="text-[10px] font-bold tracking-tight"><span class="text-[#4285F4]">G</span><span class="text-[#34A853]">P</span><span class="text-[#FBBC05]">a</span><span class="text-[#EA4335]">y</span></span>
+                </div>
+              </div>
+              <p class="text-sm font-semibold text-obsidian mt-3">Suryamani Sahu</p>
+              <p class="text-[10px] text-neutral-500 mt-0.5">Scan to pay with any UPI app</p>
+            </div>
+
+            <!-- UPI ID with working Copy / Copied! button -->
+            <div class="flex items-center justify-between bg-obsidian/70 rounded-xl px-3.5 py-2.5 border border-gold/15">
+              <div class="truncate pr-2">
+                <p class="text-[10px] text-gold/80 uppercase tracking-wider">UPI ID</p>
+                <p class="text-xs font-medium text-ivory truncate">suryamanisahu007-1@oksbi</p>
+              </div>
+              <button id="upiCopyBtn" onclick="copyUpiId('suryamanisahu007-1@oksbi', this)" class="shrink-0 px-3 py-1.5 rounded-lg bg-gold/10 border border-gold/25 text-gold text-[11px] font-semibold active:scale-95 transition-all cursor-pointer">
+                Copy
+              </button>
+            </div>
+
+            <!-- Two Compact Action Buttons: Download QR & Open UPI Scanner -->
+            <div class="grid grid-cols-2 gap-2.5">
+              <button type="button" onclick="downloadUpiQr()" class="flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-obsidian border border-gold/40 text-gold text-xs font-semibold hover:bg-gold hover:text-obsidian active:scale-[0.98] transition-all cursor-pointer">
+                <svg viewBox="0 0 24 24" class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                  <polyline points="7 10 12 15 17 10"></polyline>
+                  <line x1="12" y1="15" x2="12" y2="3"></line>
+                </svg>
+                <span>Download QR</span>
+              </button>
+              <a href="upi://pay?pa=suryamanisahu007-1@oksbi&pn=Suryamani%20Sahu&cu=INR" onclick="handleOpenUpiScanner(event)" class="flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-gradient-to-r from-gold-deep via-gold to-gold-light text-obsidian text-xs font-semibold active:scale-[0.98] transition-all cursor-pointer">
+                <svg viewBox="0 0 24 24" class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M3 7V5a2 2 0 0 1 2-2h2"></path>
+                  <path d="M17 3h2a2 2 0 0 1 2 2v2"></path>
+                  <path d="M21 17v2a2 2 0 0 1-2 2h-2"></path>
+                  <path d="M7 21H5a2 2 0 0 1-2-2v-2"></path>
+                  <rect x="7" y="7" width="10" height="10" rx="1"></rect>
+                </svg>
+                <span>Open UPI Scanner</span>
+              </a>
+            </div>
+            <p class="text-[10px] text-center text-ivory/55 leading-relaxed -mt-1">
+              On desktop or restricted browsers, download the QR and scan it from GPay, PhonePe, or Paytm gallery.
+            </p>
+
+            <!-- Payment Screenshot Note -->
+            <p class="text-[11px] text-center text-ivory/80 bg-gold/10 border border-gold/20 rounded-xl py-2 px-3">
+              Please share the payment screenshot on WhatsApp after completing the transaction.
+            </p>
+          </div>
+
+          <!-- Bank Transfer Privacy Note -->
+          <div class="glass-card rounded-2xl p-4 text-center space-y-2.5">
+            <p class="text-xs text-ivory/80 leading-relaxed">
+              Bank transfer (NEFT/RTGS) details available on request via WhatsApp.
+            </p>
+            <a href="https://wa.me/919777033447?text=Hello%20Advocate%20Suryamani%20Sahu%2C%20please%20share%20your%20bank%20transfer%20(NEFT%2FRTGS)%20details%20for%20the%20consultation%20fee." target="_blank" rel="noopener noreferrer" onclick="showToast('Opening WhatsApp...')" class="inline-flex items-center justify-center gap-2 w-full py-2.5 px-4 rounded-xl bg-obsidian border border-gold/40 text-gold text-xs font-semibold hover:bg-gold hover:text-obsidian active:scale-[0.98] transition-all">
+              <svg viewBox="0 0 24 24" class="w-4 h-4 shrink-0" fill="currentColor" aria-label="WhatsApp Logo">
+                <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91C2.13 13.66 2.59 15.36 3.45 16.86L2.05 22L7.3 20.62C8.75 21.41 10.38 21.83 12.04 21.83C17.5 21.83 21.95 17.38 21.95 11.92C21.95 9.27 20.92 6.78 19.05 4.91C17.18 3.03 14.69 2 12.04 2M12.05 3.67C14.25 3.67 16.31 4.53 17.87 6.09C19.42 7.65 20.28 9.72 20.28 11.92C20.28 16.46 16.58 20.15 12.04 20.15C10.56 20.15 9.11 19.76 7.85 19L7.55 18.83L4.43 19.65L5.26 16.61L5.06 16.29C4.24 14.98 3.8 13.47 3.8 11.91C3.81 7.37 7.5 3.67 12.05 3.67M8.53 7.33C8.37 7.33 8.1 7.39 7.87 7.64C7.65 7.89 7 8.5 7 9.71C7 10.93 7.89 12.1 8 12.27C8.14 12.44 9.76 14.94 12.25 16C12.84 16.27 13.3 16.42 13.66 16.53C14.25 16.72 14.79 16.69 15.22 16.63C15.7 16.56 16.68 16.03 16.89 15.45C17.1 14.87 17.1 14.38 17.04 14.27C16.97 14.17 16.81 14.11 16.56 14C16.31 13.86 15.09 13.26 14.87 13.18C14.64 13.1 14.5 13.06 14.31 13.3C14.15 13.55 13.67 14.11 13.53 14.27C13.38 14.44 13.24 14.46 13 14.34C12.74 14.21 11.94 13.95 11 13.11C10.26 12.45 9.77 11.64 9.62 11.39C9.5 11.15 9.61 11 9.73 10.89C9.84 10.78 10 10.6 10.1 10.45C10.23 10.31 10.27 10.2 10.35 10.04C10.43 9.87 10.39 9.73 10.33 9.61C10.27 9.5 9.77 8.26 9.56 7.77C9.36 7.29 9.16 7.35 9 7.34C8.86 7.34 8.7 7.33 8.53 7.33Z"/>
+              </svg>
+              Request Bank Details on WhatsApp
+            </a>
+          </div>
+        </section>
+
+        <!-- ================= TAB 3: ABOUT & PRACTICE ================= -->
+        <section id="tab-about" class="tab-content space-y-4">
+          <div id="about-section" class="space-y-4 scroll-mt-20">
+
+          <!-- Firm Legacy Note -->
+          <div class="glass-card rounded-2xl p-4">
+            <div class="flex items-center justify-between mb-2">
+              <div class="flex items-center gap-2">
+                <div class="w-7 h-7 rounded-full bg-obsidian border border-gold/50 p-0.5 flex items-center justify-center overflow-hidden shrink-0">
+                  <img
+                    src="1001420661_2.png"
+                    alt="Sahu Legal Associates SLA Logo"
+                    class="w-full h-full object-contain rounded-full"
+                    onerror="this.style.display='none'; document.getElementById('slaFallbackAboutText').classList.remove('hidden');"
+                  />
+                  <span id="slaFallbackAboutText" class="hidden text-[8px] font-serif font-bold text-gold leading-none">SLA</span>
+                </div>
+                <h2 class="font-serif text-xs font-semibold text-gold tracking-[0.16em] uppercase">Firm Legacy</h2>
+              </div>
+              <span class="text-[10px] px-2 py-0.5 rounded-full bg-gold/15 border border-gold/30 text-gold font-semibold">ESTD. 2000</span>
+            </div>
+            <p class="text-xs text-ivory/85 leading-relaxed">
+              Sahu Legal Associates began in 2000 with my father, <strong class="text-gold-light font-semibold">Sri. Brajendra Sahu</strong>, and he still leads the chambers every day with <strong class="text-gold-light font-semibold">over 27 years of courtroom experience</strong>. Carrying that same trust forward, we bring together his years of practical wisdom with modern legal research and clear drafting—so whether it's a criminal, civil, property, or revenue matter, you always get honest advice and strong representation.
+            </p>
+          </div>
+
+          <!-- Unified Chamber Location & Visiting Hours Card -->
+          <div id="visiting-hours-card" class="glass-card rounded-2xl p-4 space-y-3.5 scroll-mt-20">
+            <!-- Top Part: Office / Chamber Address -->
+            <div class="space-y-2.5">
+              <h2 class="font-serif text-xs font-semibold text-gold tracking-[0.16em] uppercase flex items-center gap-2">
+                <i data-lucide="map-pin" class="w-4 h-4"></i> Chamber Location &amp; Visiting Hours
+              </h2>
+              <div class="bg-obsidian/65 rounded-xl p-3 border border-gold/15 space-y-1">
+                <p class="text-xs font-semibold text-gold-light">Sahu Legal Associates (Estd. 2000)</p>
+                <p class="text-xs text-ivory/85 leading-relaxed">
+                  Mali Street, Polasara, PO- Polasara, Dist- Ganjam, Odisha &ndash; 761105, India
+                </p>
+              </div>
+              <a href="https://maps.app.goo.gl/6FZmA213Ww38UCtU9?g_st=ac" target="_blank" rel="noopener noreferrer" class="w-full py-2.5 px-4 rounded-xl bg-obsidian border border-gold/40 text-gold text-xs font-semibold flex items-center justify-center gap-2 hover:bg-gold hover:text-obsidian active:scale-[0.98] transition-all">
+                <i data-lucide="navigation" class="w-3.5 h-3.5"></i>
+                Get Directions
+              </a>
+            </div>
+
+            <!-- Subtle Gold Divider -->
+            <div class="h-px bg-gradient-to-r from-transparent via-gold/40 to-transparent"></div>
+
+            <!-- Call / WhatsApp Before Visiting Note -->
+            <p class="text-[11px] text-center text-ivory/80 bg-gold/10 border border-gold/20 rounded-xl py-2 px-3">
+              For chamber visits, please call or WhatsApp before arriving.
+            </p>
+
+            <!-- Bottom Part: Tabulated Visiting & Consultation Hours -->
+            <div class="space-y-2">
+              <h3 class="font-serif text-[11px] font-semibold text-gold tracking-[0.14em] uppercase flex items-center gap-2">
+                <i data-lucide="clock" class="w-3.5 h-3.5"></i> Visiting &amp; Consultation Hours
+              </h3>
+              <div class="overflow-x-auto rounded-xl border border-gold/25">
+                <table class="w-full text-left border-collapse text-[11px]">
+                  <thead>
+                    <tr class="bg-gold/15 text-gold font-semibold uppercase tracking-wider border-b border-gold/25">
+                      <th class="py-2 px-2.5">Session</th>
+                      <th class="py-2 px-2.5">Timing</th>
+                      <th class="py-2 px-2.5">Days / Note</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-gold/15 text-ivory/85">
+                    <tr class="bg-obsidian/80">
+                      <td class="py-2 px-2.5 font-semibold text-ivory">Morning Consultation</td>
+                      <td class="py-2 px-2.5 text-gold-light whitespace-nowrap">7:00 AM &ndash; 9:00 AM</td>
+                      <td class="py-2 px-2.5">Mon &ndash; Sat</td>
+                    </tr>
+                    <tr class="bg-charcoal/80">
+                      <td class="py-2 px-2.5 font-semibold text-ivory">Court Hours</td>
+                      <td class="py-2 px-2.5 text-gold-light whitespace-nowrap">10:00 AM &ndash; 4:00 PM</td>
+                      <td class="py-2 px-2.5">Court Working Days (By Prior Appointment)</td>
+                    </tr>
+                    <tr class="bg-obsidian/80">
+                      <td class="py-2 px-2.5 font-semibold text-ivory">Evening Chamber Hours</td>
+                      <td class="py-2 px-2.5 text-gold-light whitespace-nowrap">6:00 PM &ndash; 10:30 PM</td>
+                      <td class="py-2 px-2.5">Mon &ndash; Sat</td>
+                    </tr>
+                    <tr class="bg-charcoal/80">
+                      <td class="py-2 px-2.5 font-semibold text-ivory">Online Consultation</td>
+                      <td class="py-2 px-2.5 text-gold-light whitespace-nowrap">Up to 11:00 PM</td>
+                      <td class="py-2 px-2.5">By Prior Appointment (Call / WhatsApp)</td>
+                    </tr>
+                    <tr class="bg-obsidian/80">
+                      <td class="py-2 px-2.5 font-semibold text-ivory">Sundays</td>
+                      <td class="py-2 px-2.5 text-ivory/75">Closed</td>
+                      <td class="py-2 px-2.5 text-gold/90">Available for Emergency Matters Only</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- Practice Areas -->
+          <div class="glass-card rounded-2xl p-4">
+            <h2 class="font-serif text-xs font-semibold text-gold tracking-[0.16em] uppercase mb-3 flex items-center gap-2">
+              <i data-lucide="scale" class="w-4 h-4"></i> Practice Areas
+            </h2>
+            <div class="flex flex-wrap gap-2">
+              <span class="text-[11px] px-3 py-1.5 rounded-full bg-obsidian border border-gold/30 text-ivory/90">Criminal Law</span>
+              <span class="text-[11px] px-3 py-1.5 rounded-full bg-obsidian border border-gold/30 text-ivory/90">Civil Litigation</span>
+              <span class="text-[11px] px-3 py-1.5 rounded-full bg-obsidian border border-gold/30 text-ivory/90">Commercial Disputes</span>
+              <span class="text-[11px] px-3 py-1.5 rounded-full bg-obsidian border border-gold/30 text-ivory/90">Family &amp; Matrimonial Law</span>
+              <span class="text-[11px] px-3 py-1.5 rounded-full bg-obsidian border border-gold/30 text-ivory/90">Property &amp; Land Matters</span>
+              <span class="text-[11px] px-3 py-1.5 rounded-full bg-obsidian border border-gold/30 text-ivory/90">Regulatory Compliance</span>
+            </div>
+            <!-- Highlighted Revenue Work Item -->
+            <div class="mt-3 p-3 rounded-xl bg-obsidian/70 border border-gold/25">
+              <p class="text-xs font-semibold text-gold-light">Revenue Work</p>
+              <p class="text-[11px] text-ivory/75 mt-0.5 leading-relaxed">
+                Tahasil matters, ROR/Patta, Mutation, and Land &amp; Revenue matters
+              </p>
+            </div>
+          </div>
+
+          <!-- Courts of Practice -->
+          <div class="glass-card rounded-2xl p-4">
+            <h2 class="font-serif text-xs font-semibold text-gold tracking-[0.16em] uppercase mb-3 flex items-center gap-2">
+              <i data-lucide="landmark" class="w-4 h-4"></i> Courts of Practice
+            </h2>
+            <ul class="space-y-2 text-xs text-ivory/90">
+              <li class="flex items-start gap-2.5 bg-obsidian/70 rounded-xl p-2.5 border border-gold/25">
+                <span class="w-1.5 h-1.5 rounded-full bg-gold mt-1.5 shrink-0"></span>
+                <span class="font-medium">High Court of Orissa, Cuttack</span>
+              </li>
+              <li class="flex items-start gap-2.5 bg-obsidian/70 rounded-xl p-2.5 border border-gold/25">
+                <span class="w-1.5 h-1.5 rounded-full bg-gold mt-1.5 shrink-0"></span>
+                <span class="font-medium">All Subordinate Courts Across Odisha</span>
+              </li>
+            </ul>
+
+            <p class="text-[10px] tracking-[0.2em] uppercase text-gold/75 font-semibold mt-4 mb-2 pl-0.5">
+              Regular Appearance:
+            </p>
+            <ul class="grid grid-cols-1 gap-2 text-xs text-ivory/85">
+              <li class="flex items-start gap-2.5 bg-obsidian/55 rounded-xl p-2.5 border border-gold/10">
+                <span class="w-1.5 h-1.5 rounded-full bg-gold/75 mt-1.5 shrink-0"></span>
+                <span>District Judicial Court Complex, Bhubaneswar</span>
+              </li>
+              <li class="flex items-start gap-2.5 bg-obsidian/55 rounded-xl p-2.5 border border-gold/10">
+                <span class="w-1.5 h-1.5 rounded-full bg-gold/75 mt-1.5 shrink-0"></span>
+                <span>Court of the District &amp; Sessions Judge, Brahmapur</span>
+              </li>
+              <li class="flex items-start gap-2.5 bg-obsidian/55 rounded-xl p-2.5 border border-gold/10">
+                <span class="w-1.5 h-1.5 rounded-full bg-gold/75 mt-1.5 shrink-0"></span>
+                <span>ADJ Court, Kodala</span>
+              </li>
+              <li class="flex items-start gap-2.5 bg-obsidian/55 rounded-xl p-2.5 border border-gold/10">
+                <span class="w-1.5 h-1.5 rounded-full bg-gold/75 mt-1.5 shrink-0"></span>
+                <span>JMFC Court, Polasara</span>
+              </li>
+            </ul>
+          </div>
+
+          <p class="text-center text-[10px] text-ivory/40 pt-1">
+            &copy; 2026 Sahu Legal Associates (ESTD. 2000)
+          </p>
+          </div>
+        </section>
+
+      </main>
+    </div>
+
+    <!-- Toast Notification Popup -->
+    <div id="toast" class="pointer-events-none fixed sm:absolute bottom-6 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-full bg-gold text-obsidian text-xs font-semibold shadow-[0_8px_24px_rgba(0,0,0,0.65)] opacity-0 translate-y-3 transition-all duration-300 whitespace-nowrap">
+      Action completed
+    </div>
+
+  </div>
+
+  <!-- App Logic -->
+  <script>
+    // Complete standards-compliant vCard 3.0 string
+    const vCardData = [
+      'BEGIN:VCARD',
+      'VERSION:3.0',
+      'N:Sahu;Suryamani;;;Adv.',
+      'FN:Adv. Suryamani Sahu',
+      'ORG:Sahu Legal Associates (ESTD. 2000)',
+      'TITLE:Advocate & Legal Consultant (B.A. LL.B. Hons.)',
+      'TEL;TYPE=CELL,VOICE:+919777033447',
+      'TEL;TYPE=WORK,VOICE:+917848899585',
+      'EMAIL;TYPE=WORK,INTERNET:advsuryamanisahu07@gmail.com',
+      'EMAIL;TYPE=HOME,INTERNET:suryamanisahu007@gmail.com',
+      'ADR;TYPE=WORK:;;Mali Street, Polasara, PO-Polasara;Ganjam;Odisha;761105;India',
+      'URL:https://maps.app.goo.gl/6FZmA213Ww38UCtU9?g_st=ac',
+      'NOTE:ESTD. 2000 by Sr. Adv. Sri. Brajendra Sahu (27+ yrs exp.) | UPI ID: suryamanisahu007-1@oksbi | Courts: High Court of Orissa; District Judicial Court Complex, Khordha at Bhubaneswar; Court of the District & Sessions Judge, Ganjam at Brahmapur; Kodala Court Complex, Kodala; Polasara Court Complex, Polasara | Legal services across all of Odisha & all over India | Online Consultation Available | For chamber visits, please call or WhatsApp before arriving.',
+      'END:VCARD'
+    ].join('\r\n');
+
+    const upiPayUri = 'upi://pay?pa=suryamanisahu007-1@oksbi&pn=Suryamani%20Sahu&cu=INR';
+    let currentQRMode = 'vcard';
+    let toastTimer = null;
+
+    // Render dedicated UPI QR inside the Profile tab payment card
+    function renderProfileUpiQR() {
+      const container = document.getElementById('profileUpiQr');
+      if (!container) return;
+      container.innerHTML = '';
+
+      if (typeof QRCode !== 'undefined') {
+        try {
+          new QRCode(container, {
+            text: upiPayUri,
+            width: 168,
+            height: 168,
+            colorDark: '#0a0a0a',
+            colorLight: '#f8f6f0',
+            correctLevel: QRCode.CorrectLevel.H
+          });
+          return;
+        } catch (e) {
+          // fallback below
+        }
+      }
+      const img = document.createElement('img');
+      img.crossOrigin = 'anonymous';
+      img.src = `https://api.qrserver.com/v1/create-qr-code/?size=336x336&color=0a0a0a&bgcolor=f8f6f0&ecc=H&data=${encodeURIComponent(upiPayUri)}`;
+      img.alt = 'UPI Payment QR Code';
+      img.className = 'w-[168px] h-[168px] rounded-lg mx-auto';
+      container.appendChild(img);
+    }
+
+    // Generate QR Code with qrcode.js or fallback API image
+    function renderQRCode() {
+      const container = document.getElementById('qrcode');
+      if (!container) return;
+      container.innerHTML = '';
+
+      let payload;
+      let eccLevel = 'M';
+      if (currentQRMode === 'vcard') {
+        payload = vCardData;
+      } else if (currentQRMode === 'upi') {
+        payload = upiPayUri;
+        eccLevel = 'H';
+      } else {
+        payload = (window.location.href && !window.location.href.startsWith('about:') && !window.location.href.startsWith('blob:')
+            ? window.location.href
+            : 'https://maps.app.goo.gl/6FZmA213Ww38UCtU9?g_st=ac');
+      }
+
+      if (typeof QRCode !== 'undefined') {
+        try {
+          new QRCode(container, {
+            text: payload,
+            width: 190,
+            height: 190,
+            colorDark: '#0a0a0a',
+            colorLight: '#f8f6f0',
+            correctLevel: eccLevel === 'H' ? QRCode.CorrectLevel.H : QRCode.CorrectLevel.M
+          });
+          return;
+        } catch (e) {
+          // fallback below
+        }
+      }
+      const img = document.createElement('img');
+      img.src = `https://api.qrserver.com/v1/create-qr-code/?size=190x190&color=0a0a0a&bgcolor=f8f6f0&ecc=${eccLevel}&data=${encodeURIComponent(payload)}`;
+      img.alt = 'QR Code';
+      img.className = 'rounded-lg';
+      container.appendChild(img);
+    }
+
+    // Switch top navigation tabs smoothly
+    function switchTab(tabName) {
+      const tabs = ['profile', 'pay', 'about'];
+      tabs.forEach(t => {
+        const section = document.getElementById(`tab-${t}`);
+        const navBtn = document.getElementById(`nav-${t}`);
+        if (!section || !navBtn) return;
+        if (t === tabName) {
+          section.classList.add('active');
+          navBtn.classList.add('text-obsidian', 'bg-gold', 'font-semibold', 'shadow-sm');
+          navBtn.classList.remove('text-ivory/70', 'hover:text-ivory', 'font-medium');
+        } else {
+          section.classList.remove('active');
+          navBtn.classList.remove('text-obsidian', 'bg-gold', 'font-semibold', 'shadow-sm');
+          navBtn.classList.add('text-ivory/70', 'hover:text-ivory', 'font-medium');
+        }
+      });
+
+      const scrollArea = document.getElementById('appScrollArea');
+      if (scrollArea) scrollArea.scrollTo({ top: 0, behavior: 'smooth' });
+
+      if (tabName === 'pay') {
+        renderProfileUpiQR();
+      }
+    }
+
+    // Smoothly switch to Pay Fee tab and highlight #payment-section
+    function scrollToPaymentSection(event) {
+      if (event) event.preventDefault();
+      switchTab('pay');
+      setTimeout(() => {
+        const paymentSection = document.getElementById('payment-section');
+        if (!paymentSection) return;
+        paymentSection.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        paymentSection.classList.remove('payment-highlight');
+        void paymentSection.offsetWidth; // trigger reflow to restart animation
+        paymentSection.classList.add('payment-highlight');
+      }, 120);
+    }
+
+    // Smoothly switch to About tab and highlight combined Chamber Location & Visiting Hours card
+    function scrollToAboutTimings(event) {
+      if (event) event.preventDefault();
+      switchTab('about');
+      setTimeout(() => {
+        const hoursCard = document.getElementById('visiting-hours-card') || document.getElementById('about-section');
+        if (!hoursCard) return;
+        hoursCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        hoursCard.classList.remove('payment-highlight');
+        void hoursCard.offsetWidth; // trigger reflow to restart animation
+        hoursCard.classList.add('payment-highlight');
+      }, 120);
+    }
+
+    // Copy UPI ID with Clipboard API + execCommand fallback and 2s checkmark state
+    async function copyUpiId(upiId, btnEl) {
+      let copied = false;
+      if (navigator.clipboard && window.isSecureContext) {
+        try {
+          await navigator.clipboard.writeText(upiId);
+          copied = true;
+        } catch (err) {
+          copied = false;
+        }
+      }
+      if (!copied) {
+        const tempInput = document.createElement('textarea');
+        tempInput.value = upiId;
+        tempInput.style.position = 'fixed';
+        tempInput.style.opacity = '0';
+        document.body.appendChild(tempInput);
+        tempInput.focus();
+        tempInput.select();
+        try {
+          copied = document.execCommand('copy');
+        } catch (err) {
+          copied = false;
+        }
+        document.body.removeChild(tempInput);
+      }
+
+      if (copied) {
+        showToast('UPI ID copied!');
+      } else {
+        showToast('Copy failed — please copy manually');
+      }
+
+      if (!btnEl) return;
+      btnEl.innerHTML = '&#10003; Copied!';
+      btnEl.classList.add('bg-gold', 'text-obsidian');
+      btnEl.classList.remove('bg-gold/10', 'text-gold');
+      setTimeout(() => {
+        btnEl.textContent = 'Copy';
+        btnEl.classList.remove('bg-gold', 'text-obsidian');
+        btnEl.classList.add('bg-gold/10', 'text-gold');
+      }, 2000);
+    }
+
+    // Show non-intrusive feedback when launching the UPI intent
+    function handleOpenUpiScanner(event) {
+      showToast('Opening UPI app... If nothing opens, download the QR and scan from your gallery.');
+    }
+
+    // Export the rendered UPI QR with white padding + label below to PNG blob
+    function downloadUpiQr() {
+      const container = document.getElementById('profileUpiQr');
+      if (!container) {
+        showToast('QR code not ready yet');
+        return;
+      }
+
+      const sourceEl = container.querySelector('canvas') || container.querySelector('img');
+      if (!sourceEl) {
+        showToast('Unable to download QR code');
+        return;
+      }
+
+      try {
+        const pad = 28;
+        const qrSize = 320;
+        const labelHeight = 56;
+        const exportCanvas = document.createElement('canvas');
+        exportCanvas.width = qrSize + pad * 2;
+        exportCanvas.height = qrSize + pad * 2 + labelHeight;
+        const ctx = exportCanvas.getContext('2d');
+
+        // Crisp white background
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fillRect(0, 0, exportCanvas.width, exportCanvas.height);
+
+        // Draw QR code
+        ctx.drawImage(sourceEl, pad, pad, qrSize, qrSize);
+
+        // Subtle label below QR
+        ctx.fillStyle = '#0A0A0A';
+        ctx.font = 'bold 16px Inter, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('Suryamani Sahu', exportCanvas.width / 2, qrSize + pad + 26);
+
+        ctx.fillStyle = '#555555';
+        ctx.font = '13px Inter, sans-serif';
+        ctx.fillText('suryamanisahu007-1@oksbi', exportCanvas.width / 2, qrSize + pad + 46);
+
+        exportCanvas.toBlob((blob) => {
+          if (!blob) {
+            throw new Error('Blob conversion failed');
+          }
+          const url = URL.createObjectURL(blob);
+          const link = document.createElement('a');
+          link.href = url;
+          link.download = 'Suryamani_Sahu_UPI_QR.png';
+          document.body.appendChild(link);
+          link.click();
+          document.body.removeChild(link);
+          setTimeout(() => URL.revokeObjectURL(url), 1000);
+          showToast('QR image downloaded!');
+        }, 'image/png');
+      } catch (err) {
+        // Fallback: open image URL in a new tab
+        const img = container.querySelector('img');
+        if (img && img.src) {
+          window.open(img.src, '_blank', 'noopener,noreferrer');
+          showToast('Opened QR image in a new tab to save.');
+        } else {
+          showToast('Unable to download QR code');
+        }
+      }
+    }
+
+    // Share via Web Share API or copy link fallback
+    async function shareCard() {
+      const shareUrl = window.location.href && !window.location.href.startsWith('about:')
+        ? window.location.href
+        : 'https://maps.app.goo.gl/6FZmA213Ww38UCtU9?g_st=ac';
+
+      if (navigator.share) {
+        try {
+          await navigator.share({
+            title: 'Adv. Suryamani Sahu | Sahu Legal Associates',
+            text: 'Digital Visiting Card — Advocate & Legal Consultant (ESTD. 2000)',
+            url: shareUrl
+          });
+          return;
+        } catch (err) {
+          if (err.name === 'AbortError') return;
+        }
+      }
+      copyCardLink();
+    }
+
+    // Copy card link helper
+    function copyCardLink() {
+      const cardUrl = window.location.href && !window.location.href.startsWith('about:')
+        ? window.location.href
+        : 'https://maps.app.goo.gl/6FZmA213Ww38UCtU9?g_st=ac';
+      copyText(cardUrl, 'Card link copied!');
+    }
+
+    // Clipboard copy using execCommand for iframe compatibility
+    function copyText(text, message) {
+      const tempInput = document.createElement('textarea');
+      tempInput.value = text;
+      tempInput.style.position = 'fixed';
+      tempInput.style.opacity = '0';
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      try {
+        document.execCommand('copy');
+        showToast(message || 'Copied!');
+      } catch (err) {
+        showToast('Copy failed — please copy manually');
+      }
+      document.body.removeChild(tempInput);
+    }
+
+    // Toast notification popup
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      if (!toast) return;
+      toast.textContent = message;
+      toast.classList.remove('opacity-0', 'translate-y-3');
+      toast.classList.add('opacity-100', 'translate-y-0');
+
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.remove('opacity-100', 'translate-y-0');
+        toast.classList.add('opacity-0', 'translate-y-3');
+      }, 2400);
+    }
+
+    window.addEventListener('load', () => {
+      if (typeof lucide !== 'undefined') lucide.createIcons();
+      renderProfileUpiQR();
+      renderQRCode();
+
+      // Dynamic PWA manifest blob URL fallback for preview environments
+      const manifestEl = document.getElementById('pwa-manifest');
+      if (manifestEl && (window.location.protocol === 'about:' || window.location.protocol === 'blob:' || window.location.protocol === 'file:')) {
+        try {
+          const manifestObj = {
+            name: 'Sahu Legal Associates',
+            short_name: 'Sahu Legal',
+            display: 'standalone',
+            background_color: '#0A0A0A',
+            theme_color: '#0A0A0A',
+            start_url: '.',
+            icons: [
+              { src: '1001420661_2.png', sizes: '192x192', type: 'image/png' },
+              { src: '1001420661_2.png', sizes: '512x512', type: 'image/png' }
+            ]
+          };
+          const blob = new Blob([JSON.stringify(manifestObj)], { type: 'application/manifest+json' });
+          manifestEl.href = URL.createObjectURL(blob);
+        } catch (e) {
+          // Ignore manifest fallback error in restricted environments
+        }
+      }
+    });
+  </script>
+</body>
+</html>
